@@ -178,6 +178,8 @@ export const useClient: UseClient = (
         {
           files: filesState.files,
           template: filesState.environment,
+          disableDependencyPreprocessing:
+            customSetup?.disableDependencyPreprocessing,
         },
         {
           externalResources: options.externalResources,
@@ -190,7 +192,10 @@ export const useClient: UseClient = (
           showErrorScreen: true,
           showLoadingScreen: false,
           reactDevTools: state.reactDevTools,
-          customNpmRegistries: customSetup?.npmRegistries,
+          customNpmRegistries: customSetup?.npmRegistries?.map((registry) => ({
+            ...registry,
+            proxyEnabled: registry.proxyEnabled ?? true,
+          })),
           teamId,
           experimental_enableServiceWorker:
             !!options?.experimental_enableServiceWorker,

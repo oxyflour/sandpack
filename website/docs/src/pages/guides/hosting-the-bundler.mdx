@@ -91,6 +91,8 @@ Once the proxy is running and configured, you need to set some options in your S
 <Sandpack
   customSetup={{
     dependencies: { "@codesandbox/test-package": "1.0.5" },
+    // Optional: if true, skip dependency preprocessing (jsDelivr metadata requests)
+    disableDependencyPreprocessing: true,
     npmRegistries: [
       {
         enabledScopes: ["@codesandbox"],

@@ -387,7 +387,12 @@ export class SandpackRuntime extends SandpackClient {
       skipEval: this.options.skipEval || false,
       clearConsoleDisabled: !this.options.clearConsoleOnFirstCompile,
       logLevel: this.options.logLevel ?? SandpackLogLevel.Info,
-      customNpmRegistries: this.options.customNpmRegistries,
+      customNpmRegistries: this.options.customNpmRegistries?.map(
+        (registry) => ({
+          ...registry,
+          proxyEnabled: registry.proxyEnabled ?? true,
+        })
+      ),
       teamId: this.options.teamId,
       sandboxId: this.options.sandboxId,
     });
