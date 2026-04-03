@@ -264,7 +264,7 @@ export interface NpmRegistry {
    * It must be `false` if you're providing a sef-host solution,
    * otherwise, it'll try to proxy from CodeSandbox Proxy
    */
-  proxyEnabled: boolean;
+  proxyEnabled?: boolean;
   registryAuthToken?: string;
 }
 

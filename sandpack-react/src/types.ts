@@ -209,6 +209,12 @@ export interface SandpackSetup {
   devDependencies?: Record<string, string>;
 
   /**
+   * Disable dependency preprocessing and fetch dependencies directly from unpkg.
+   * Useful when you want to avoid jsDelivr metadata requests.
+   */
+  disableDependencyPreprocessing?: boolean;
+
+  /**
    * The entry file is the starting point of the bundle process.
    *
    * If you change the path of the entry file, make sure you control
